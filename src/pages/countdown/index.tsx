@@ -6,7 +6,6 @@ import dayjs from 'dayjs';
 import styles from './index.module.scss';
 import CountdownCard from '@/components/CountdownCard';
 import AchievementBadge from '@/components/AchievementBadge';
-import { achievements } from '@/data/achievements';
 import { useAppStore } from '@/store/useAppStore';
 import type { CountdownItem, NightShiftStage } from '@/types';
 
@@ -27,7 +26,7 @@ const CountdownPage: React.FC = () => {
   const [isCheckedIn, setIsCheckedIn] = useState(false);
   const [checkinStreak, setCheckinStreak] = useState(7);
   const [encouragement, setEncouragement] = useState(encouragements[0]);
-  const { stageLabels } = useAppStore();
+  const { stageLabels, achievements, updateAchievementProgress } = useAppStore();
 
   const countdownItems: CountdownItem[] = [
     {
@@ -104,13 +103,15 @@ const CountdownPage: React.FC = () => {
     Taro.showLoading({ title: '打卡中...' });
     setTimeout(() => {
       setIsCheckedIn(true);
-      setCheckinStreak((prev) => prev + 1);
+      const newStreak = checkinStreak + 1;
+      setCheckinStreak(newStreak);
+      updateAchievementProgress('checkin', 1);
       Taro.hideLoading();
       Taro.showToast({
         title: '打卡成功！',
         icon: 'success',
       });
-      console.log('[CountdownPage] 打卡成功，连续打卡天数:', checkinStreak + 1);
+      console.log('[CountdownPage] 打卡成功，连续打卡天数:', newStreak);
     }, 800);
   };
 
@@ -142,7 +143,9 @@ const CountdownPage: React.FC = () => {
   }, []);
 
   const unlockedAchievements = achievements.filter((a) => a.isUnlocked).slice(0, 5);
-  const lockedAchievements = achievements.filter((a) => !a.isUnlocked).slice(0, 2);
+  const lockedAchievements = achievements
+    .filter((a) => !a.isUnlocked && a.progress > 0)
+    .slice(0, 2);
   const displayAchievements = [...unlockedAchievements, ...lockedAchievements];
 
   return (

@@ -5,6 +5,7 @@ import classnames from 'classnames';
 import styles from './index.module.scss';
 import WorkerCard from '@/components/WorkerCard';
 import { workers, industryTags } from '@/data/workers';
+import { useAppStore } from '@/store/useAppStore';
 import type { Worker, IndustryType } from '@/types';
 
 const CirclePage: React.FC = () => {
@@ -14,6 +15,7 @@ const CirclePage: React.FC = () => {
   const [recordingTime, setRecordingTime] = useState(0);
   const [showRecordModal, setShowRecordModal] = useState(false);
   const [localWorkers, setLocalWorkers] = useState(workers);
+  const { updateAchievementProgress } = useAppStore();
 
   useEffect(() => {
     filterWorkers();
@@ -92,6 +94,7 @@ const CirclePage: React.FC = () => {
     };
 
     setLocalWorkers([newMessage, ...localWorkers]);
+    updateAchievementProgress('social', 1);
     Taro.showToast({
       title: '语音发布成功！',
       icon: 'success',

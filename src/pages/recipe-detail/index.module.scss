@@ -31,3 +31,145 @@
   color: $color-text-secondary;
   line-height: $line-height-loose;
 }
+
+.recipeHeader {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  padding-top: $spacing-lg;
+}
+
+.recipeIcon {
+  font-size: 120rpx;
+}
+
+.recipeTitle {
+  display: block;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-top: $spacing-md;
+  margin-bottom: $spacing-sm;
+  background: linear-gradient(135deg, $color-health 0%, $color-success 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.recipeDesc {
+  display: block;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  margin-bottom: $spacing-md;
+}
+
+.recipeTag {
+  display: inline-flex;
+  padding: $spacing-xs $spacing-md;
+  background-color: rgba($color-health, 0.2);
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-health;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionTitle {
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.ingredientList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.ingredientItem {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+}
+
+.ingredientDot {
+  color: $color-health;
+  margin-right: $spacing-xs;
+  font-size: $font-size-md;
+}
+
+.ingredientText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.stepItem {
+  display: flex;
+  align-items: flex-start;
+  padding: $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+}
+
+.stepNumber {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-health 0%, $color-success 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+}
+
+.stepNumberText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.stepText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  flex: 1;
+}
+
+.nutritionGrid {
+  display: flex;
+  justify-content: space-around;
+  padding: $spacing-lg;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+}
+
+.nutritionItem {
+  text-align: center;
+}
+
+.nutritionValue {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary-light;
+  margin-bottom: $spacing-xs;
+}
+
+.nutritionLabel {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

@@ -83,3 +83,134 @@
 .achievementList {
   margin-bottom: $spacing-lg;
 }
+
+.unlockOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: overlayFadeIn 0.3s ease;
+}
+
+.unlockModal {
+  position: relative;
+  width: 560rpx;
+  padding: $spacing-xl $spacing-lg;
+  background: linear-gradient(135deg, $color-bg-card 0%, #2D1B69 100%);
+  border-radius: $radius-xl;
+  border: 2rpx solid rgba($color-primary, 0.5);
+  text-align: center;
+  overflow: hidden;
+  animation: modalSlideIn 0.4s ease;
+  box-shadow: 0 0 60rpx rgba($color-primary, 0.4);
+}
+
+.unlockGlow {
+  position: absolute;
+  top: -100rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($color-primary, 0.3) 0%, transparent 70%);
+  animation: glowPulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.unlockIconWrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto $spacing-lg;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40rpx rgba($color-primary, 0.6);
+  animation: iconBounce 0.6s ease;
+}
+
+.unlockIcon {
+  font-size: 80rpx;
+}
+
+.unlockTitle {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-warning;
+  margin-bottom: $spacing-sm;
+}
+
+.unlockName {
+  display: block;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.unlockDesc {
+  display: block;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  margin-bottom: $spacing-lg;
+}
+
+.unlockHint {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(100rpx) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+@keyframes iconBounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

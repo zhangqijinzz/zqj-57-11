@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, ScrollView } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import AchievementBadge from '@/components/AchievementBadge';
-import { achievements } from '@/data/achievements';
+import { useAppStore } from '@/store/useAppStore';
 import type { Achievement } from '@/types';
 
 const categoryOptions = [
@@ -15,35 +15,67 @@ const categoryOptions = [
   { id: 'health', label: '健康' },
 ];
 
+const sortAchievements = (list: Achievement[]): Achievement[] => {
+  return [...list].sort((a, b) => {
+    if (!a.isUnlocked && a.progress > 0 && (b.isUnlocked || b.progress === 0)) return -1;
+    if (!b.isUnlocked && b.progress > 0 && (a.isUnlocked || a.progress === 0)) return 1;
+    if (a.isUnlocked && !b.isUnlocked && b.progress === 0) return -1;
+    if (b.isUnlocked && !a.isUnlocked && a.progress === 0) return 1;
+
+    if (!a.isUnlocked && a.progress > 0 && !b.isUnlocked && b.progress > 0) {
+      const aRatio = a.progress / a.target;
+      const bRatio = b.progress / b.target;
+      return bRatio - aRatio;
+    }
+
+    return 0;
+  });
+};
+
 const AchievementPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [filteredAchievements, setFilteredAchievements] = useState<Achievement[]>(achievements);
+  const { achievements, unlockedNotifications, dismissUnlockNotification } = useAppStore();
 
-  useEffect(() => {
-    filterAchievements();
-  }, [activeCategory]);
+  const filteredAchievements = useMemo(() => {
+    let filtered = achievements;
+    if (activeCategory !== 'all') {
+      filtered = achievements.filter((a) => a.category === activeCategory);
+    }
+    return sortAchievements(filtered);
+  }, [achievements, activeCategory]);
+
+  const latestNotification = unlockedNotifications.length > 0
+    ? unlockedNotifications[unlockedNotifications.length - 1]
+    : null;
+
+  const [showUnlockModal, setShowUnlockModal] = useState(false);
+  const [unlockingAchievement, setUnlockingAchievement] = useState<Achievement | null>(null);
 
   useDidShow(() => {
     console.log('[AchievementPage] 页面显示');
   });
 
-  const filterAchievements = () => {
-    let filtered = achievements;
-    if (activeCategory !== 'all') {
-      filtered = achievements.filter((a) => a.category === activeCategory);
+  useEffect(() => {
+    if (latestNotification && !showUnlockModal) {
+      setUnlockingAchievement(latestNotification.achievement);
+      setShowUnlockModal(true);
+      dismissUnlockNotification(latestNotification.timestamp);
+
+      setTimeout(() => {
+        setShowUnlockModal(false);
+        setUnlockingAchievement(null);
+      }, 3000);
     }
-    console.log(
-      '[AchievementPage] 筛选成就，分类:',
-      activeCategory,
-      '数量:',
-      filtered.length
-    );
-    setFilteredAchievements(filtered);
-  };
+  }, [latestNotification]);
 
   const handleCategoryClick = (categoryId: string) => {
     console.log('[AchievementPage] 点击分类:', categoryId);
     setActiveCategory(categoryId);
+  };
+
+  const handleCloseUnlockModal = () => {
+    setShowUnlockModal(false);
+    setUnlockingAchievement(null);
   };
 
   const unlockedCount = achievements.filter((a) => a.isUnlocked).length;
@@ -88,6 +120,21 @@ const AchievementPage: React.FC = () => {
           <AchievementBadge key={achievement.id} achievement={achievement} />
         ))}
       </View>
+
+      {showUnlockModal && unlockingAchievement && (
+        <View className={styles.unlockOverlay} onClick={handleCloseUnlockModal}>
+          <View className={styles.unlockModal}>
+            <View className={styles.unlockGlow} />
+            <View className={styles.unlockIconWrap}>
+              <Text className={styles.unlockIcon}>{unlockingAchievement.icon}</Text>
+            </View>
+            <Text className={styles.unlockTitle}>🎉 成就解锁！</Text>
+            <Text className={styles.unlockName}>{unlockingAchievement.name}</Text>
+            <Text className={styles.unlockDesc}>{unlockingAchievement.description}</Text>
+            <Text className={styles.unlockHint}>点击关闭</Text>
+          </View>
+        </View>
+      )}
     </ScrollView>
   );
 };
