@@ -123,7 +123,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     const updated = current.map((a) => {
       if (a.id !== id || a.isUnlocked) return a;
-      const newProgress = Math.min(value, a.target);
+      const newProgress = Math.min(Math.max(a.progress, value), a.target);
       if (newProgress >= a.target && !a.isUnlocked) {
         const unlocked = {
           ...a,

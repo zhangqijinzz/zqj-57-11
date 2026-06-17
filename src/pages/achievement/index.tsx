@@ -44,10 +44,6 @@ const AchievementPage: React.FC = () => {
     return sortAchievements(filtered);
   }, [achievements, activeCategory]);
 
-  const latestNotification = unlockedNotifications.length > 0
-    ? unlockedNotifications[unlockedNotifications.length - 1]
-    : null;
-
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const [unlockingAchievement, setUnlockingAchievement] = useState<Achievement | null>(null);
 
@@ -56,17 +52,20 @@ const AchievementPage: React.FC = () => {
   });
 
   useEffect(() => {
-    if (latestNotification && !showUnlockModal) {
-      setUnlockingAchievement(latestNotification.achievement);
+    if (unlockedNotifications.length > 0 && !showUnlockModal) {
+      const next = unlockedNotifications[0];
+      setUnlockingAchievement(next.achievement);
       setShowUnlockModal(true);
-      dismissUnlockNotification(latestNotification.timestamp);
+      dismissUnlockNotification(next.timestamp);
 
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setShowUnlockModal(false);
         setUnlockingAchievement(null);
       }, 3000);
+
+      return () => clearTimeout(timer);
     }
-  }, [latestNotification]);
+  }, [unlockedNotifications, showUnlockModal]);
 
   const handleCategoryClick = (categoryId: string) => {
     console.log('[AchievementPage] 点击分类:', categoryId);
